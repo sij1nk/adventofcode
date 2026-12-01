@@ -1,0 +1,8 @@
+# Benchmarks
+
+Criterion benchmarks were ran on my puzzle inputs, on a Ryzen 5 5600G, with `rustc 1.102.0-nightly (75a3786af 2026-11-30)`.
+
+```text
+test day 1 part 1 ... bench:      29,972 ns/iter (+/- 319)
+test day 1 part 2 ... bench:      30,606 ns/iter (+/- 1,044)
+```
