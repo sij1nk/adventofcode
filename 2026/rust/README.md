@@ -5,4 +5,6 @@ Criterion benchmarks were ran on my puzzle inputs, on a Ryzen 5 5600G, with `rus
 ```text
 test day 1 part 1 ... bench:      29,972 ns/iter (+/- 319)
 test day 1 part 2 ... bench:      30,606 ns/iter (+/- 1,044)
+test day 2 part 1 ... bench:       2,399 ns/iter (+/- 241)
+test day 2 part 2 ... bench:       6,092 ns/iter (+/- 112)
 ```
