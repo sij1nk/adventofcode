@@ -7,4 +7,6 @@ test day 1 part 1 ... bench:      29,972 ns/iter (+/- 319)
 test day 1 part 2 ... bench:      30,606 ns/iter (+/- 1,044)
 test day 2 part 1 ... bench:       2,399 ns/iter (+/- 241)
 test day 2 part 2 ... bench:       6,092 ns/iter (+/- 112)
+test day 3 part 1 ... bench:     175,518 ns/iter (+/- 796)
+test day 3 part 2 ... bench:   6,869,142 ns/iter (+/- 26,569)
 ```
