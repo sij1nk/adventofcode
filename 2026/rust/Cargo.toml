@@ -1,6 +1,6 @@
 [workspace]
-members = ['common', 'day01', 'day02', 'day03']
-resolver = "2"
+members = ['common', 'day01', 'day02', 'day03', 'day04']
+resolver = '2'
 
 [workspace.dependencies]
 anyhow = '1.0.75'
@@ -9,6 +9,7 @@ criterion = '0.8'
 itertools = '0.14.0'
 regex = '1'
 
+[workspace.lints]
 [workspace.lints.cargo]
-unused_dependencies = "allow"
-unused_workspace_dependencies = "allow"
+unused_dependencies = 'allow'
+unused_workspace_dependencies = 'allow'
