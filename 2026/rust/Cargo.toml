@@ -1,5 +1,5 @@
 [workspace]
-members = ['common', 'day01', 'day02', 'day03', 'day04']
+members = ['common', 'day01', 'day02', 'day03', 'day04', 'day05']
 resolver = '2'
 
 [workspace.dependencies]
