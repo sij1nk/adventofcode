@@ -1,4 +1,7 @@
-use std::{collections::HashSet, iter};
+use std::{
+    collections::{BTreeSet, HashSet},
+    iter,
+};
 
 use itertools::Itertools;
 
@@ -97,7 +100,29 @@ where
     I: IntoIterator<Item = &'a S>,
     S: AsRef<str> + 'a,
 {
-    todo!()
+    let line = lines.into_iter().map(|l| l.as_ref()).next().unwrap();
+    let ops = line
+        .replace(['[', ']'], "")
+        .split_whitespace()
+        .map(parse_op)
+        .collect::<anyhow::Result<Vec<_>>>()?;
+
+    let mut seen = BTreeSet::from([0]);
+    let mut buf = vec![0];
+
+    while !buf.is_empty() {
+        let n = buf.remove(buf.len() - 1);
+        for op in ops.iter() {
+            let new = op(n);
+            if new == n || seen.contains(&new) || new >= 10000 {
+                continue;
+            }
+            buf.push(new);
+            seen.insert(new);
+        }
+    }
+
+    Ok(seen.iter().sum())
 }
 
 #[cfg(test)]
