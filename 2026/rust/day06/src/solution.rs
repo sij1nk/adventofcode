@@ -112,39 +112,62 @@ where
     I: IntoIterator<Item = &'a S>,
     S: AsRef<str> + 'a,
 {
-    let known_coords = BTreeMap::from([
-        (1, (ref1.0, ref1.1)),
-        (2, (ref2.0, ref2.1)),
-        (3, (ref3.0, ref3.1)),
-    ]);
-
     let conns = get_connections(lines)?;
 
-    let corners = conns
+    let grid_width = conns.len().isqrt() as u32;
+
+    let top_left_corner = conns
         .iter()
-        .filter(|&(_, to)| to.len() == 2)
+        .find(|&(_, v)| v.len() == 2)
         .map(|(k, _)| *k)
-        .collect::<Vec<_>>();
+        .expect("corner exists");
 
-    let possible_corner_coords = corners
-        .iter()
-        .flat_map(|&cid| {
-            let ds = get_distances(cid, &conns);
-            get_possible_coords(&ds, &known_coords)
-        })
-        .collect::<BTreeSet<_>>();
+    let mut grid = BTreeMap::<u32, (u32, u32)>::new();
+    grid.insert(top_left_corner, (0, 0));
 
-    println!("corners: {:?}", possible_corner_coords);
+    let mut current = top_left_corner;
+    let mut seen = BTreeSet::from([current]);
 
-    let target_distances = get_distances(target, &conns);
-    let possible_coords = get_possible_coords(&target_distances, &known_coords);
+    for i in 1..grid_width {
+        let edge_or_corner = conns[&current]
+            .iter()
+            .find(|&id| conns[id].len() < 4 && !seen.contains(id))
+            .copied()
+            .expect("edge exists");
 
-    println!("i2: {:?}", possible_coords);
+        grid.insert(edge_or_corner, (i, 0));
+        seen.insert(edge_or_corner);
+        current = edge_or_corner;
+    }
 
-    possible_coords
-        .first()
-        .map(|p| format!("{},{}", p.0, p.1))
-        .ok_or_else(|| anyhow::anyhow!("there is no intersection"))
+    let top_right_corner = current;
+
+    let top_left_distances = get_distances(top_left_corner, &conns);
+    let top_right_distances = get_distances(top_right_corner, &conns);
+
+    for (id, d1) in top_left_distances {
+        let d2 = top_right_distances[&id];
+        let y = (1 + d1 + d2 - grid_width) / 2;
+        let x = d1 - y;
+
+        grid.insert(id, (x, y));
+    }
+
+    // TODO:
+    // dumb way:
+    // 1. get coords of 1,2,3,2026 in parsed coordinate system
+    // 2. order them by x, extract deltas between each -> d1, d2, d3
+    // 3. do the same for y
+    // 4. get coords of 1,2,3 from args
+    // 5. order them by x
+    // 6. try overlay both deltas on x and see which one fits better.
+    // one of the deltas will fit like this:
+    //    x1 ---d1+d2---> x2 --d3---> x3, or x1 --d1--> x2 --d2+d3---> x3
+    // 7. between d1-d2 or d2-d3 is 2026.x
+    // 8. apply other delta set on y to get 2026.y
+    // smart way: ???????
+
+    todo!()
 }
 
 #[cfg(test)]
