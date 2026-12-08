@@ -153,6 +153,42 @@ where
         grid.insert(id, (x, y));
     }
 
+    let p1 = grid[&1];
+    let p2 = grid[&2];
+    let p3 = grid[&3];
+    let ptarget = grid[&target];
+
+    let mut ps = [p1, p2, p3, ptarget];
+
+    ps.sort_by_key(|p| p.0);
+    let x_deltas = ps
+        .iter()
+        .map(|p| p.0)
+        .take(ps.len() - 1)
+        .zip(ps.iter().map(|p| p.0).skip(1))
+        .map(|(x1, x2)| x2 - x1)
+        .collect::<Vec<_>>();
+
+    ps.sort_by_key(|p| p.1);
+    let y_deltas = ps
+        .iter()
+        .map(|p| p.1)
+        .take(ps.len() - 1)
+        .zip(ps.iter().map(|p| p.1).skip(1))
+        .map(|(x1, x2)| x2 - x1)
+        .collect::<Vec<_>>();
+
+    let mut ref_xs = [ref1.0, ref2.0, ref3.0];
+    ref_xs.sort();
+
+    // NOTE: not suitable for all inputs (e.g. if target x is lower than the lowest ref x, or higher
+    // than highest ref x)
+    let x_target =
+        if (ref1.0 + x_deltas[0] == ref2.0 && ref2.0 + x_deltas[1] + x_deltas[2] == ref3.0) {
+            ref2.0 + x_deltas[1]
+        };
+
+    // || (ref1.0 + x_deltas[0] + x_deltas[1] == ref2.0 && ref2.0 + x_deltas[2] == ref3.0)
     // TODO:
     // dumb way:
     // 1. get coords of 1,2,3,2026 in parsed coordinate system
