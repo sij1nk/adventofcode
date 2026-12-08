@@ -51,28 +51,35 @@ fn backtrack(x: u64, seed_len: u64) -> u64 {
     step_i + offset - 1
 }
 
+fn solve(input: Input, start_plus: u64) -> anyhow::Result<String> {
+    let Input {
+        seed,
+        start,
+        length,
+    } = input;
+    let start = start + start_plus;
+    let seed_len = seed.len() as u64;
+
+    let range = (start - 1)..(start + length - 1);
+
+    Ok(range
+        .into_iter()
+        .map(|mut x| {
+            while x > seed_len - 1 {
+                x = backtrack(x, seed_len);
+            }
+            seed.chars().nth(x as usize).unwrap()
+        })
+        .collect::<String>())
+}
+
 pub fn part1<'a, I, S>(lines: I) -> anyhow::Result<String>
 where
     I: IntoIterator<Item = &'a S>,
     S: AsRef<str> + 'a,
 {
-    let Input {
-        seed,
-        start,
-        length,
-    } = parse_input(lines)?;
-    let seed_len = seed.len() as u64;
-
-    let mut result = Vec::<char>::with_capacity(length as usize);
-
-    for mut x in (start - 1)..(start + length - 1) {
-        while x > seed_len - 1 {
-            x = backtrack(x, seed_len);
-        }
-        result.push(seed.chars().nth(x as usize).unwrap());
-    }
-
-    Ok(result.into_iter().collect())
+    let input = parse_input(lines)?;
+    solve(input, 0)
 }
 
 pub fn part2<'a, I, S>(lines: I) -> anyhow::Result<String>
@@ -80,24 +87,8 @@ where
     I: IntoIterator<Item = &'a S>,
     S: AsRef<str> + 'a,
 {
-    let Input {
-        seed,
-        start,
-        length,
-    } = parse_input(lines)?;
-    let start = start + 100000000000000;
-    let seed_len = seed.len() as u64;
-
-    let mut result = Vec::<char>::with_capacity(length as usize);
-
-    for mut x in (start - 1)..(start + length - 1) {
-        while x > seed_len - 1 {
-            x = backtrack(x, seed_len);
-        }
-        result.push(seed.chars().nth(x as usize).unwrap());
-    }
-
-    Ok(result.into_iter().collect())
+    let input = parse_input(lines)?;
+    solve(input, 100000000000000)
 }
 
 #[cfg(test)]
@@ -114,7 +105,7 @@ mod tests {
     }
 
     #[test]
-    fn deduce_test() {
+    fn backtrack_test() {
         assert_eq!(backtrack(20, 5), 10);
         assert_eq!(backtrack(25, 5), 5);
     }
