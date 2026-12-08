@@ -13,4 +13,10 @@ test day 4 part 1 ... bench:     179,608 ns/iter (+/- 3,623)
 test day 4 part 2 ... bench:   1,052,215 ns/iter (+/- 5,653)
 test day 5 part 1 ... bench:   1,398,513 ns/iter (+/- 32,371)
 test day 5 part 2 ... bench:   3,974,714 ns/iter (+/- 9,538)
+
+
+
+
+test day 8 part 1 ... bench:         437 ns/iter (+/- 1)
+test day 8 part 2 ... bench:       1,055 ns/iter (+/- 13)
 ```
