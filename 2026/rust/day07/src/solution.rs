@@ -100,7 +100,6 @@ where
 
         if let Instruction::At(AtInstruction { id, pos }) = ins {
             known.insert(id.clone(), pos);
-            seen.insert(id);
         } else if let Instruction::From(FromInstruction { ref from, .. }) = ins {
             follows.entry(from.clone()).or_default().insert(ins);
         } else if let Instruction::Between(BetweenInstruction {
@@ -123,10 +122,7 @@ where
             if let Instruction::From(FromInstruction { id, from, d }) = ins {
                 let from = known.get(from).expect("should be known");
                 let pos = (from.0 + d.0, from.1 + d.1);
-                if !seen.contains(id) {
-                    known.insert(id.clone(), pos);
-                    seen.insert(id.clone());
-                }
+                known.insert(id.clone(), pos);
             } else if let Instruction::Between(BetweenInstruction { id, from, to }) = ins {
                 let Some(from) = known.get(from) else {
                     continue;
@@ -135,10 +131,7 @@ where
                     continue;
                 };
 
-                if !seen.contains(id) {
-                    known.insert(id.clone(), ((from.0 + to.0) / 2, (from.1 + to.1) / 2));
-                    seen.insert(id.clone());
-                }
+                known.insert(id.clone(), ((from.0 + to.0) / 2, (from.1 + to.1) / 2));
             }
         }
     }

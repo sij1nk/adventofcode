@@ -183,10 +183,10 @@ where
 
     // NOTE: not suitable for all inputs (e.g. if target x is lower than the lowest ref x, or higher
     // than highest ref x)
-    let x_target =
-        if (ref1.0 + x_deltas[0] == ref2.0 && ref2.0 + x_deltas[1] + x_deltas[2] == ref3.0) {
-            ref2.0 + x_deltas[1]
-        };
+    // let x_target =
+    //     if (ref1.0 + x_deltas[0] == ref2.0 && ref2.0 + x_deltas[1] + x_deltas[2] == ref3.0) {
+    //         ref2.0 + x_deltas[1]
+    //     };
 
     // || (ref1.0 + x_deltas[0] + x_deltas[1] == ref2.0 && ref2.0 + x_deltas[2] == ref3.0)
     // TODO:
