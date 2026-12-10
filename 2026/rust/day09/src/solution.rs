@@ -1,6 +1,7 @@
 use std::fmt;
 
 use itertools::Itertools;
+use smallvec::SmallVec;
 
 #[derive(Debug, Clone)]
 struct Grid {
@@ -145,8 +146,10 @@ const NEIGHBOR_DOWN: Neighbor = Neighbor {
 };
 const NEIGHBORS: [Neighbor; 4] = [NEIGHBOR_LEFT, NEIGHBOR_RIGHT, NEIGHBOR_UP, NEIGHBOR_DOWN];
 
+type Connectable = (Tile, Side);
+
 fn fill(x: usize, y: usize, grid: &Grid) -> Option<Tile> {
-    let connectables = NEIGHBORS
+    let connectables: SmallVec<[Connectable; 4]> = NEIGHBORS
         .iter()
         .filter_map(|n| {
             let nx = (x as i32).checked_add(n.dx)? as usize;
@@ -165,17 +168,19 @@ fn fill(x: usize, y: usize, grid: &Grid) -> Option<Tile> {
                 None
             }
         })
-        .collect::<Vec<_>>();
+        .collect::<SmallVec<_>>();
 
-    let damaged_connectables = connectables
+    let damaged_connectables: SmallVec<[Connectable; 4]> = connectables
         .iter()
+        .copied()
         .filter(|(c, _)| *c == Tile::Damaged)
-        .collect::<Vec<_>>();
+        .collect();
 
-    let known_connectables = connectables
+    let known_connectables: SmallVec<[Connectable; 4]> = connectables
         .iter()
+        .copied()
         .filter(|(c, _)| matches!(*c, Tile::Known(_)))
-        .collect::<Vec<_>>();
+        .collect();
 
     let mut to_connect = if known_connectables.len() == 2 {
         Some([known_connectables[0], known_connectables[1]])
@@ -186,7 +191,7 @@ fn fill(x: usize, y: usize, grid: &Grid) -> Option<Tile> {
     } else {
         None
     }?
-    .map(|(_, s)| *s);
+    .map(|(_, s)| s);
 
     to_connect.sort();
 

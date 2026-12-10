@@ -15,6 +15,7 @@ path = "src/main.rs"
 common = { path = "../common" }
 anyhow.workspace = true
 itertools.workspace = true
+smallvec = "1.16.6"
 
 [dev-dependencies]
 criterion.workspace = true
